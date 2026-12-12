@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Question ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 35px 20px;
+  width: 90%;
+  max-width: 430px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px #a0005044;
+}
+
+.emoji { font-size: 65px; }
+
+h1 { color: #e60073; }
+
+p { font-size: 19px; color: #555; }
+
+button {
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+
+#yes { background: #ff1493; color: white; }
+#no { background: #eee; color: #444; }
+
+#message {
+  color: #e60073;
+  font-weight: bold;
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  animation: fall 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="emoji" id="emoji">🥰</div>
+  <h1>Hey Beautiful! ❤️</h1>
+  <p>Someone special named Daniel wants to ask you something...</p>
+  <p id="question">Will you go on a date with me?</p>
+
+  <div id="buttons">
+    <button id="yes">YES ❤️</button>
+    <button id="no">NO 💔</button>
+  </div>
+
+  <p id="message"></p>
+</div>
+
+<script>
+let count = 0;
+
+const messages = [
+  "Are you sure? Think again! 😂",
+  "Please give Daniel one chance! 🥺",
+  "Don't break my heart! 💔",
+  "Daniel is still waiting! 😂"
+];
+
+document.getElementById("no").onclick = function() {
+  document.getElementById("message").textContent =
+    messages[count % messages.length];
+  count++;
+  document.getElementById("emoji").textContent = "🥺";
+};
+
+document.getElementById("yes").onclick = function() {
+  document.getElementById("emoji").textContent = "😍";
+  document.getElementById("question").textContent = "YAAAAAY! ❤️";
+  document.getElementById("message").textContent =
+    "Daniel can't wait to spend a beautiful day with you! 💕";
+  document.getElementById("buttons").style.display = "none";
+};
+
+setInterval(function() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = "20px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 500);
+</script>
+
+</body>
+</html>
