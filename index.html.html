@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 430px;
+  padding: 40px 20px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #a0005044;
+  position: relative;
+  z-index: 2;
+}
+
+.emoji {
+  font-size: 65px;
+}
+
+h1 {
+  color: #e60073;
+}
+
+p {
+  color: #555;
+  font-size: 19px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+button {
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff1493;
+  color: white;
+}
+
+#no {
+  background: #eee;
+  color: #444;
+}
+
+#message {
+  color: #e60073;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.hearts {
+  position: fixed;
+  top: 10%;
+  left: 0;
+  width: 100%;
+  font-size: 35px;
+  animation: float 4s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(80px); }
+}</style>
+<script>
+(function(){
+  var _o={log:console.log,error:console.error,warn:console.warn};
+  ['log','error','warn'].forEach(function(m){
+    console[m]=function(){
+      var msg=[].slice.call(arguments).map(function(a){
+        try{return typeof a==='object'?JSON.stringify(a,null,0):String(a)}catch(e){return String(a)}
+      }).join(' ');
+      try{window.parent.postMessage({type:'hxlog',level:m,msg:msg},'*')}catch(e){}
+      _o[m].apply(console,arguments);
+    };
+  });
+  window.onerror=function(msg,src,line){
+    try{window.parent.postMessage({type:'hxlog',level:'error',msg:msg+' (line '+line+')'},'*')}catch(e){}
+    return false;
+  };
+}());
+</script>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Question ❤️</title>
+</head>
+<body>
+  <div class="hearts">❤️ 💕 ❤️ 💗 💖</div>
+
+  <main class="card">
+    <div class="emoji" id="emoji">🥰</div>
+    <h1>Hey Beautiful! ❤️</h1>
+<p>Someone special named Daniel wants to ask you something...</p>
+    <p id="question">Will you go on a date with me?</p>
+
+    <div class="buttons" id="buttons">
+      <button id="yes">YES ❤️</button>
+      <button id="no">NO 💔</button>
+    </div>
+
+    <p id="message"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<script>
+(function(){
+  try{
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const message = document.getElementById("message");
+const emoji = document.getElementById("emoji");
+const question = document.getElementById("question");
+
+let count = 0;
+
+const funnyMessages = [
+  "Are you sure? Think again! 😂",
+  "Please give me one chance! 🥺",
+  "My heart is breaking! 💔",
+  "You can't escape this question! 😂"
+];
+
+no.addEventListener("click", () => {
+  message.textContent =
+    funnyMessages[count % funnyMessages.length];
+  count++;
+  emoji.textContent = "🥺";
+});
+
+yes.addEventListener("click", () => {
+  emoji.textContent = "😍";
+  question.textContent = "YAAAAAY! ❤️";
+  message.textContent =
+    "Daniel can't wait to spend a beautiful day with you! 💕";
+  "I want to make you my girlfriend and wife someday, I LUV U! 💕";
+  document.getElementById("buttons").style.display = "none";
+  document.querySelector(".hearts").textContent =
+    "❤️ 💕 💖 💗 💞 💓 ❤️";
+});
+  }catch(e){
+    try{window.parent.postMessage({type:'hxlog',level:'error',msg:'Script error: '+e.message},'*')}catch(_){}
+  }
+}());
+</script>
+</body>
+</html>
